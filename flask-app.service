@@ -1,0 +1,16 @@
+[Unit]
+Description=Flask App on EC2
+After=network.target
+
+[Service]
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/flask-app
+Environment=PATH=/home/ubuntu/flask-app/venv/bin
+# Using gunicorn for production (learned this from Flask docs)
+ExecStart=/home/ubuntu/flask-app/venv/bin/gunicorn --workers 3 --bind 0.0.0.0:5000 app.main:application
+ExecReload=/bin/kill -s HUP $MAINPID
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
